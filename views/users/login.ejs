@@ -1,24 +1,73 @@
 <% layout("/layouts/boilerplate.ejs") %>
 
-    <div class="row mt-3">
-        <h1 class="col-6 offset-3">Login</h1>
-        <div class="col-6 offset-3">
-            <form action="/login" method="post" class="needs-validation" novalidate>
-
-                <div class="mb-3">
-                    <label for="username" class="form-label">Username</label>
-                    <input name="username" id="username" type="text" class="form-control"
-                        required />
+    <div class="auth-wrapper">
+        <div class="auth-split-card">
+            <div class="auth-visual-panel">
+                <div class="auth-brand-badge">
+                    <i class="fa-solid fa-compass"></i>
+                    <span>WanderLust</span>
                 </div>
-
-                <div class="mb-3">
-                    <label for="password" class="form-label">Password</label>
-                    <input name="password" id="password" type="password" class="form-control"
-                        required />
+                <div class="auth-visual-copy">
+                    <h2>Find your place in the world.</h2>
+                    <p>Discover handpicked stays, scenic retreats, and unforgettable destinations.</p>
                 </div>
+            </div>
 
-                <button class="btn btn-success">Login</button>
+            <div class="auth-form-panel">
+                <h1 class="h3 mb-1 fw-semibold" style="color: #222222;">Welcome back</h1>
+                <p class="auth-subtitle mb-4">Sign in to your WanderLust account to continue.</p>
+                <form action="/login" method="post" class="needs-validation" novalidate>
 
-            </form>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address</label>
+                        <div class="input-group has-validation">
+                            <span class="input-group-text"><i class="fa-regular fa-envelope"></i></span>
+                            <input name="email" id="email" type="email" class="form-control"
+                                placeholder="Enter your registered email" required />
+                            <div class="invalid-feedback">
+                                Please enter a valid email address.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <div class="input-group has-validation">
+                            <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+                            <input name="password" id="password" type="password" class="form-control"
+                                placeholder="Enter your password" required />
+                            <button class="btn btn-outline-secondary toggle-password-btn" type="button"
+                                data-target="password" aria-label="Show password" aria-pressed="false">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                            <div class="invalid-feedback">
+                                Please enter your password.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mb-3">
+                        <a href="/forgot-password" class="auth-switch-link small">Forgot Password?</a>
+                    </div>
+
+                    <button class="btn brand-btn auth-submit-btn w-100 mt-1">Login</button>
+
+                </form>
+
+                <div class="auth-divider my-3"><span>OR CONTINUE WITH</span></div>
+                <div class="d-grid gap-2">
+                    <button type="button" class="btn oauth-btn" data-provider="Google">
+                        <i class="fa-brands fa-google"></i> Continue with Google
+                    </button>
+                    <button type="button" class="btn oauth-btn" data-provider="GitHub">
+                        <i class="fa-brands fa-github"></i> Continue with GitHub
+                    </button>
+                </div>
+                <div id="oauthNotice" class="alert alert-info py-2 px-3 mt-3 mb-0 small d-none" role="status"></div>
+
+                <p class="text-center mt-4 mb-0 auth-subtitle">
+                    Don't have an account? <a href="/signup" class="auth-switch-link">Sign up</a>
+                </p>
+            </div>
         </div>
     </div>

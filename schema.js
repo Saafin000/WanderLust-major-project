@@ -9,6 +9,8 @@ module.exports.listingSchema=Joi.object({
         country:Joi.string().required(),
         price:Joi.number().required().min(0),
         image:Joi.object().allow("",null),
+        category:Joi.string().valid("Rooms","Iconic cities","Mountains","Castles","Amazing pools","Camping","Farms","Arctic","Domes","Boats").allow("",null),
+        isTrending:Joi.boolean().truthy("on","true").falsy("false",""),
 
     }).required()
 });

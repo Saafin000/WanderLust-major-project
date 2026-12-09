@@ -29,8 +29,12 @@ app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride("_method"));
 app.use(express.static(path.join(__dirname, "/public")));
 
+if (!process.env.SECRET) {
+    throw new Error("SECRET environment variable is required for session configuration.");
+}
+
 const sessionOptions = {
-    secret: "mysupersecretcode",
+    secret: process.env.SECRET,
     resave: false,
     saveUninitialized: true,
     cookie: {
@@ -74,6 +78,8 @@ app.use((req,res,next)=>{
     res.locals.success=req.flash("success");
     res.locals.error=req.flash("error");
     res.locals.currUser=req.user;
+    res.locals.searchQuery = req.query.q || "";
+    res.locals.selectedCategory = req.query.category || "All";
     next();
 });
 
@@ -86,6 +92,18 @@ app.use((req,res,next)=>{
     let registeredUser=await User.register(fakeUser,"helloworld");
     res.send(registeredUser);
 }); */
+
+app.get("/", (req, res) => {
+    res.redirect("/listings");
+});
+
+app.get("/privacy", (req, res) => {
+    res.render("legal/privacy.ejs");
+});
+
+app.get("/terms", (req, res) => {
+    res.render("legal/terms.ejs");
+});
 
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter);

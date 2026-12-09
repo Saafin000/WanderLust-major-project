@@ -1,15 +1,20 @@
-
 mapboxgl.accessToken = mapToken;
 
-
 const map = new mapboxgl.Map({
-    container: 'map', // container ID
-    center: listing.geometry.coordinates, // starting position [lng, lat]. Note that lat must be set between -90 and 90
-    zoom: 9 // starting zoom
+    container: "map",
+    center: listing.geometry.coordinates,
+    zoom: 9,
 });
 
-const marker=new mapboxgl.Marker({color:'Red'})
-    .setLngLat(listing.geometry.coordinates)//listing.geometry.coordinates
-    .setPopup(new mapboxgl.Popup({offset: 25})
-    .setHTML(`<h4>${listing.title}</h4><p>Exact location will be provide after booking</p>`))
+const popupContent = document.createElement("div");
+const popupTitle = document.createElement("h4");
+popupTitle.textContent = listing.title || "";
+const popupNote = document.createElement("p");
+popupNote.textContent = "Exact location will be provided after booking";
+popupContent.appendChild(popupTitle);
+popupContent.appendChild(popupNote);
+
+new mapboxgl.Marker({ color: "Red" })
+    .setLngLat(listing.geometry.coordinates)
+    .setPopup(new mapboxgl.Popup({ offset: 25 }).setDOMContent(popupContent))
     .addTo(map);

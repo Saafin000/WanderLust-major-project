@@ -7,25 +7,48 @@
 
     <style>
        #filters{
+        position: sticky;
+        top: 5rem;
+        z-index: 1010;
+        background-color: #ffffff;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
+        border-bottom: 1px solid #ebebeb;
+        padding-top: 0.25rem;
+        padding-bottom: 0.5rem;
        }
 
        .filter{
         text-align: center;
-        margin-right: 2rem;
-        margin-top: 2rem;
-        opacity: 0.7;
+        margin-right: 1.75rem;
+        margin-top: 0.4rem;
+        opacity: 0.75;
+        color: #222222;
+        text-decoration: none;
+        padding-bottom: 0.25rem;
+        border-bottom: 2px solid transparent;
+        transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease;
        }
 
-       .filter:hover{
+       .filter:hover,
+       .filter:focus-visible{
         opacity: 1;
         cursor: pointer;
+        border-bottom-color: #222222;
+        outline: none;
+       }
+
+       .filter.active{
+        opacity: 1;
+        color: #fe424d;
+        border-bottom-color: #fe424d;
+        font-weight: 600;
        }
 
        .filter p{
-        font-size: 0.8rem;
+        font-size: 0.78rem;
+        margin-bottom: 0;
        }
 
        .tax-info{
@@ -33,17 +56,40 @@
        }
 
        .tax-toggle{
-        border: 1px solid black;
+        border: 1px solid #dddddd;
         border-radius: 1rem;
         height: 3.25rem;
-        padding: 1rem;
+        padding: 0 1rem;
         margin-left: 2rem;
         display: flex;
         align-items: center;
+        font-size: 0.9rem;
+        background-color: #ffffff;
        }
 
        .form-check-input, .form-check-label{
         cursor: pointer;
+       }
+
+       @media (max-width: 767.98px) {
+        #filters {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: 0.5rem;
+            gap: 1.25rem;
+        }
+        .filter {
+            margin-right: 0;
+            margin-top: 1rem;
+            flex: 0 0 auto;
+        }
+        .tax-toggle {
+            margin-left: 0;
+            margin-top: 0.5rem;
+            flex: 0 0 auto;
+            white-space: nowrap;
+        }
        }
 
 
@@ -51,60 +97,38 @@
 
 
     <div id="filters">
-        <div class="filter">
-            <div><i class="fa-solid fa-fire"></i></div>
-            <p>Trending</p>
-        </div>
-
-        <div class="filter">
-            <div><i class="fa-solid fa-bed"></i></div>
-            <p>Rooms</p>
-        </div>
-
-        <div class="filter">
-            <div><i class="fa-solid fa-mountain-city"></i></div>
-            <p>Iconic cities</p>
-        </div>
-
-        <div class="filter">
-            <div><i class="fa-solid fa-mountain"></i></i></div>
-            <p>Mountains</p>
-        </div>
-
-        <div class="filter">
-            <div><i class="fa-brands fa-fort-awesome"></i></div>
-            <p>Castles</p>
-        </div>
-
-        <div class="filter">
-            <div><i class="fa-solid fa-person-swimming"></i></div>
-            <p>Amazing pools</p>
-        </div>
-
-        <div class="filter">
-            <div><i class="fa-solid fa-campground"></i></div>
-            <p>Camping</p>
-        </div>
-
-        <div class="filter">
-            <div><i class="fa-solid fa-cow"></i></div>
-            <p>Farms</p>
-        </div>
-
-        <div class="filter">
-            <div><i class="fa-solid fa-snowflake"></i></div>
-            <p>Arctic</p>
-        </div>
-
-        <div class="filter">
-            <div><i class="fa-solid fa-igloo"></i></div>
-            <p>Domes</p>
-        </div>
-
-        <div class="filter">
-            <div><i class="fa-solid fa-ship"></i></div>
-            <p>Boats</p>
-        </div>
+        <%
+          const filterItems = [
+            { name: "All", icon: "fa-solid fa-border-all", href: "/listings" },
+            { name: "Trending", icon: "fa-solid fa-fire", href: "/listings?category=Trending" },
+            { name: "Rooms", icon: "fa-solid fa-bed", href: "/listings?category=Rooms" },
+            { name: "Iconic cities", icon: "fa-solid fa-mountain-city", href: "/listings?category=Iconic%20cities" },
+            { name: "Mountains", icon: "fa-solid fa-mountain", href: "/listings?category=Mountains" },
+            { name: "Castles", icon: "fa-brands fa-fort-awesome", href: "/listings?category=Castles" },
+            { name: "Amazing pools", icon: "fa-solid fa-person-swimming", href: "/listings?category=Amazing%20pools" },
+            { name: "Camping", icon: "fa-solid fa-campground", href: "/listings?category=Camping" },
+            { name: "Farms", icon: "fa-solid fa-cow", href: "/listings?category=Farms" },
+            { name: "Arctic", icon: "fa-solid fa-snowflake", href: "/listings?category=Arctic" },
+            { name: "Domes", icon: "fa-solid fa-igloo", href: "/listings?category=Domes" },
+            { name: "Boats", icon: "fa-solid fa-ship", href: "/listings?category=Boats" }
+          ];
+        %>
+        <% for (let item of filterItems) { %>
+            <%
+              let filterHref = item.href;
+              if (typeof searchQuery !== "undefined" && searchQuery) {
+                const sep = filterHref.includes("?") ? "&" : "?";
+                filterHref = `${filterHref}${sep}q=${encodeURIComponent(searchQuery)}`;
+              }
+            %>
+            <a href="<%= filterHref %>"
+               class="filter <%= selectedCategory === item.name ? 'active' : '' %>"
+               aria-label="Filter by <%= item.name %>"
+               aria-current="<%= selectedCategory === item.name ? 'page' : 'false' %>">
+                <div><i class="<%= item.icon %>"></i></div>
+                <p><%= item.name %></p>
+            </a>
+        <% } %>
 
         <div class="tax-toggle">
             <div class="form-check-reverse form-switch">
@@ -116,34 +140,52 @@
     </div>
 
 
-        <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+        <% if (allListings.length === 0) { %>
+            <div class="text-center py-5 my-4">
+                <h4 class="fw-semibold mb-2" style="color: #222222;">No listings found</h4>
+                <p class="mb-3" style="color: #717171;">Try searching for a different destination or clearing your filters.</p>
+                <a href="/listings" class="btn brand-btn px-4">View all listings</a>
+            </div>
+        <% } else { %>
+        <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-4">
             <% for(let listing of allListings){ %>
                 <a href="/listings/<%= listing._id %>" class="listing-link">
                     <div class="card col listing-card">
-                    <img src="<%=listing.image.url%>" class="card-img-top" alt="listing_image" style="height: 20rem;">
-                    <div class="card-img-overlay"></div>
+                    <div class="listing-img-wrapper">
+                        <img src="<%=listing.image.url%>" class="card-img-top listing-img" alt="listing_image">
+                        <div class="card-img-overlay"></div>
+                    </div>
                     <div class="card-body">
                         <p class="card-text">
-                            <b><%= listing.title %><br></b>
-                                &#8377;<%= listing.price ? listing.price.toLocaleString("en-IN") : "N/A" %>/night
-                                <i class="tax-info"> &nbsp; &nbsp;+18% GST</i>
+                            <span class="listing-title"><%= listing.title %></span>
+                            <span class="listing-price" data-base-price="<%= listing.price || '' %>">&#8377;<%= listing.price ? listing.price.toLocaleString("en-IN") : "N/A" %></span>
+                            <span class="listing-unit">/night</span>
+                            <i class="tax-info"> &nbsp;incl. GST</i>
                         </p>
                     </div>
                 </div>
                 </a>
                 <% } %>
         </div>
+        <% } %>
 
 
 <script>
-    let taxSwitch=document.getElementById("switchCheckDefault");
-    taxSwitch.addEventListener("click",()=>{
-        let taxInfo=document.getElementsByClassName("tax-info");
-        for(info of taxInfo){
-            if(info.style.display!="inline"){
-                info.style.display="inline";
-            }else{
-                info.style.display="none";
+    let taxSwitch = document.getElementById("switchCheckDefault");
+    taxSwitch.addEventListener("change", () => {
+        let priceElements = document.getElementsByClassName("listing-price");
+        let taxInfoElements = document.getElementsByClassName("tax-info");
+        for (let i = 0; i < priceElements.length; i++) {
+            let basePrice = parseFloat(priceElements[i].dataset.basePrice);
+            if (!isNaN(basePrice)) {
+                if (taxSwitch.checked) {
+                    let totalPrice = Math.round(basePrice * 1.18);
+                    priceElements[i].innerHTML = "&#8377;" + totalPrice.toLocaleString("en-IN");
+                    taxInfoElements[i].style.display = "inline";
+                } else {
+                    priceElements[i].innerHTML = "&#8377;" + basePrice.toLocaleString("en-IN");
+                    taxInfoElements[i].style.display = "none";
+                }
             }
         }
     });

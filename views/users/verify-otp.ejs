@@ -1,0 +1,50 @@
+<% layout("/layouts/boilerplate.ejs") %>
+
+<div class="auth-wrapper">
+    <div class="auth-split-card">
+        <div class="auth-visual-panel">
+            <div class="auth-brand-badge">
+                <i class="fa-solid fa-compass"></i>
+                <span>WanderLust</span>
+            </div>
+            <div class="auth-visual-copy">
+                <h2>Almost there.</h2>
+                <p>Verify your email address to unlock your WanderLust account.</p>
+            </div>
+        </div>
+
+        <div class="auth-form-panel">
+            <h1 class="h3 mb-1 fw-semibold" style="color: #222222;">Verify your email</h1>
+            <p class="auth-subtitle mb-4">
+                We sent a 6-digit verification code to <strong><%= maskedEmail %></strong>.
+            </p>
+
+            <form action="/verify-otp" method="post" class="needs-validation" novalidate>
+                <div class="mb-3">
+                    <label for="otp" class="form-label">6-Digit Verification Code</label>
+                    <div class="input-group has-validation">
+                        <span class="input-group-text"><i class="fa-solid fa-shield-halved"></i></span>
+                        <input name="otp" id="otp" type="text" inputmode="numeric" pattern="\d{6}" maxlength="6"
+                            class="form-control" placeholder="Enter 6-digit code" required />
+                        <div class="invalid-feedback">
+                            Please enter the 6-digit verification code.
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn brand-btn auth-submit-btn w-100 mt-2">Verify Email</button>
+            </form>
+
+            <form action="/resend-otp" method="post" class="mt-3 text-center">
+                <button type="submit" id="resendOtpBtn" class="btn btn-link auth-switch-link p-0"
+                    data-cooldown="<%= cooldownSeconds %>" <%= cooldownSeconds > 0 ? "disabled" : "" %>>
+                    <% if (cooldownSeconds > 0) { %>
+                        Resend OTP in <span id="otpCountdown"><%= cooldownSeconds %></span>s
+                    <% } else { %>
+                        Resend OTP
+                    <% } %>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
